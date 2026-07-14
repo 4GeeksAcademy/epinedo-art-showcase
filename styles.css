@@ -1,0 +1,581 @@
+/* ==========================================================================
+   Raw Figs — design tokens
+   Palette drawn from a sliced fig: skin, flesh, seed, and page-of-a-notebook
+   cream. Display type is Fraunces (soft, slightly wonky serif); body is
+   Work Sans; dates and labels use IBM Plex Mono as a utility face.
+   ========================================================================== */
+
+:root {
+  --fig-ink: #211a1d;
+  --fig-aubergine: #3d2233;
+  --fig-aubergine-deep: #2b1724;
+  --fig-flesh: #c4577c;
+  --fig-flesh-deep: #9c3a5c;
+  --fig-skin: #5b6b45;
+  --fig-cream: #f1e8da;
+  --fig-cream-deep: #e6d9c4;
+  --fig-gold: #c79a4b;
+
+  --font-display: "Fraunces", "Iowan Old Style", serif;
+  --font-body: "Work Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
+
+  --max-width: 1120px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius: 6px;
+}
+
+/* ==========================================================================
+   Reset & base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--fig-cream);
+  color: var(--fig-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+ul,
+ol,
+dl {
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Visible focus outline for keyboard users, everywhere. */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--fig-gold);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Utility
+   ========================================================================== */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--fig-ink);
+  color: var(--fig-cream);
+  padding: 0.75em 1.25em;
+  z-index: 100;
+  border-radius: 0 0 var(--radius) 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fig-flesh-deep);
+  margin: 0 0 0.75em;
+}
+
+.eyebrow--light {
+  color: var(--fig-gold);
+}
+
+.heading--light {
+  color: var(--fig-cream);
+}
+
+/* ==========================================================================
+   Header & nav
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--fig-cream);
+  border-bottom: 1px solid var(--fig-cream-deep);
+}
+
+.site-header__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: var(--fig-ink);
+}
+
+.wordmark__mark {
+  display: inline-flex;
+}
+
+.primary-nav ul {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2rem);
+  flex-wrap: wrap;
+}
+
+.primary-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  padding: 0.5em 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.primary-nav a:hover,
+.primary-nav a:focus-visible {
+  border-bottom-color: var(--fig-flesh);
+  color: var(--fig-flesh-deep);
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  flex-wrap: wrap;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3rem var(--gutter);
+}
+
+.hero__text {
+  flex: 1 1 420px;
+  max-width: 34rem;
+}
+
+.hero__text h1 {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-optical-sizing: auto;
+}
+
+.hero__tagline {
+  font-size: 1.25rem;
+  max-width: 30ch;
+  color: var(--fig-aubergine-deep);
+}
+
+.hero__actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.button {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  padding: 0.9em 1.5em;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--fig-ink);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.button--filled {
+  background: var(--fig-ink);
+  color: var(--fig-cream);
+}
+
+.button--filled:hover,
+.button--filled:focus-visible {
+  background: var(--fig-flesh-deep);
+  border-color: var(--fig-flesh-deep);
+  transform: translateY(-2px);
+}
+
+.button--outline {
+  background: transparent;
+  color: var(--fig-ink);
+}
+
+.button--outline:hover,
+.button--outline:focus-visible {
+  background: var(--fig-ink);
+  color: var(--fig-cream);
+  transform: translateY(-2px);
+}
+
+.hero__figure {
+  flex: 1 1 280px;
+  max-width: 380px;
+  aspect-ratio: 1 / 1;
+}
+
+/* ==========================================================================
+   Torn-edge section divider — the page's signature detail: every section
+   break looks like a fig has been pulled apart rather than sliced clean.
+   ========================================================================== */
+
+.torn-edge {
+  height: 44px;
+  width: 100%;
+}
+
+.torn-edge--to-cream {
+  background: var(--fig-cream);
+  clip-path: polygon(
+    0% 100%, 4% 30%, 8% 70%, 12% 20%, 16% 55%, 20% 10%, 24% 60%,
+    28% 25%, 32% 65%, 36% 15%, 40% 50%, 44% 5%, 48% 60%, 52% 20%,
+    56% 70%, 60% 10%, 64% 55%, 68% 25%, 72% 65%, 76% 15%, 80% 50%,
+    84% 5%, 88% 60%, 92% 20%, 96% 70%, 100% 30%, 100% 100%
+  );
+}
+
+.torn-edge--to-aubergine {
+  background: var(--fig-aubergine);
+  clip-path: polygon(
+    0% 100%, 4% 30%, 8% 70%, 12% 20%, 16% 55%, 20% 10%, 24% 60%,
+    28% 25%, 32% 65%, 36% 15%, 40% 50%, 44% 5%, 48% 60%, 52% 20%,
+    56% 70%, 60% 10%, 64% 55%, 68% 25%, 72% 65%, 76% 15%, 80% 50%,
+    84% 5%, 88% 60%, 92% 20%, 96% 70%, 100% 30%, 100% 100%
+  );
+}
+
+/* ==========================================================================
+   Section shell
+   ========================================================================== */
+
+.section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.section--cream {
+  background: var(--fig-cream);
+}
+
+.section--aubergine {
+  background: var(--fig-aubergine);
+  color: var(--fig-cream);
+}
+
+.section__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3rem var(--gutter);
+  width: 100%;
+}
+
+.section--aubergine p {
+  color: #e7d9dd;
+}
+
+/* ==========================================================================
+   About
+   ========================================================================== */
+
+.about {
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  flex-wrap: wrap;
+}
+
+.about__media {
+  flex: 1 1 320px;
+  max-width: 22rem;
+}
+
+.about__media img {
+  border-radius: var(--radius);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 6px solid var(--fig-cream-deep);
+}
+
+.about__text {
+  flex: 1 1 380px;
+  max-width: 34rem;
+}
+
+.about__text h2 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.fact-list {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  border-top: 1px solid var(--fig-cream-deep);
+  padding-top: 1rem;
+}
+
+.fact-list__item {
+  display: flex;
+  gap: 1rem;
+}
+
+.fact-list dt {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--fig-flesh-deep);
+  min-width: 9rem;
+}
+
+.fact-list dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Career timeline
+   ========================================================================== */
+
+.timeline {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  border-left: 2px solid var(--fig-flesh);
+}
+
+.timeline__item {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 0.4em;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--fig-gold);
+}
+
+.timeline__year {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--fig-gold);
+  margin-bottom: 0.25em;
+}
+
+.timeline__item h3 {
+  font-size: 1.4rem;
+  color: var(--fig-cream);
+  margin-bottom: 0.25em;
+}
+
+.career h2,
+#career h2 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+/* ==========================================================================
+   Upcoming shows
+   ========================================================================== */
+
+#upcoming-shows h2 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.show-grid {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.show-card {
+  flex: 1 1 280px;
+  background: #fff;
+  border: 1px solid var(--fig-cream-deep);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.show-card__dates {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--fig-flesh-deep);
+  margin-bottom: 0.5em;
+}
+
+.show-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.15em;
+}
+
+.show-card__venue {
+  font-weight: 500;
+  color: var(--fig-skin);
+  margin-bottom: 0.75em;
+}
+
+.show-card__link {
+  margin-top: auto;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-decoration: none;
+  padding-top: 0.75em;
+  border-top: 1px solid var(--fig-cream-deep);
+  width: 100%;
+  transition: color 0.2s ease;
+}
+
+.show-card__link:hover,
+.show-card__link:focus-visible {
+  color: var(--fig-flesh-deep);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  background: var(--fig-ink);
+  color: var(--fig-cream-deep);
+  padding: 3rem var(--gutter) 1.5rem;
+}
+
+.site-footer__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.wordmark--footer {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--fig-cream);
+  margin-bottom: 0.4em;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.footer-links a {
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--fig-flesh);
+}
+
+.site-footer__legal {
+  max-width: var(--max-width);
+  margin: 2rem auto 0;
+  font-size: 0.75rem;
+  color: #8a7d82;
+}
+
+/* ==========================================================================
+   Responsive tweaks
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .about {
+    justify-content: center;
+  }
+
+  .about__media {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    text-align: left;
+    padding-top: 2rem;
+  }
+
+  .fact-list__item {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .fact-list dt {
+    min-width: 0;
+  }
+}
